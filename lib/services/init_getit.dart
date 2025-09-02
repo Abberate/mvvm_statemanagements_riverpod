@@ -1,0 +1,14 @@
+import 'package:get_it/get_it.dart';
+import '../repository/movies_repository.dart';
+import '../services/api_service.dart';
+import '../services/navigation_service.dart';
+
+GetIt getIt = GetIt.instance;
+
+void setupLocator() {
+  getIt.registerLazySingleton<NavigationService>(() => NavigationService());
+  getIt.registerLazySingleton<ApiService>(() => ApiService());
+
+  getIt.registerLazySingleton<MoviesRepository>(
+      () => MoviesRepository(getIt<ApiService>()));
+}

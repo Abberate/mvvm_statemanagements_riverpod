@@ -1,0 +1,5 @@
+{
+"editor.rulers": [140],
+"editor.wordWrapColumn": 120,
+"editor.wordWrap": "wordWrapColumn"
+}

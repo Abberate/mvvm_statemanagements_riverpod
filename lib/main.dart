@@ -1,0 +1,50 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mvvm_statemanagements/enums/theme_enums.dart';
+import 'package:mvvm_statemanagements/logs/riverpod_observer.dart';
+import 'package:mvvm_statemanagements/stream_provider/weather_screen.dart';
+import 'package:mvvm_statemanagements/view_models/theme_provider.dart';
+import '../constants/my_theme_data.dart';
+// import '../screens/favorites_screen.dart';
+// import '../screens/movie_details.dart';
+import '../screens/movies_screen.dart';
+import '../screens/splash_screen.dart';
+// import '../screens/splash_screen.dart';
+import '../services/init_getIt.dart';
+import '../services/navigation_service.dart';
+
+void main() {
+  setupLocator();
+  WidgetsFlutterBinding.ensureInitialized();
+
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp])
+      .then((_) async {
+    await dotenv.load(fileName: ".env");
+    runApp(
+      ProviderScope(
+        observers: [RiverpodObserver()],
+        child: const MainApp(),
+      ),
+    );
+  });
+}
+
+class MainApp extends ConsumerWidget {
+  const MainApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeProviderState = ref.watch(themeProvider);
+    return MaterialApp(
+        navigatorKey: getIt<NavigationService>().navigationKey,
+        debugShowCheckedModeBanner: false,
+        title: 'Movies App',
+        theme: themeProviderState == ThemeEnums.dark
+            ? MyThemeData.darkTheme
+            : MyThemeData.lightTheme,
+        home: SplashScreen() // WeatherScreen() //  //FavoritesScreen(),
+        );
+  }
+}
